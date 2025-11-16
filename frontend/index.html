@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Three-Tier App</title>
+</head>
+<body>
+    <h1>Message from Backend:</h1>
+    <p id="msg">Loading...</p>
+
+<script>
+    fetch("/message")
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("msg").innerText = data.message;
+        })
+        .catch(err => {
+            document.getElementById("msg").innerText = "Error connecting to backend.";
+        });
+</script>
+</body>
+</html>
